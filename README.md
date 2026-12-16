@@ -23,19 +23,7 @@ The first query retrieves the synthetic policy stating that telemetry is retaine
 
 ## Data flow
 
-```mermaid
-flowchart LR
-    D[Synthetic JSON documents] --> M{Mode}
-    M -->|offline| B[Local BM25 inverted index]
-    M -->|live, explicit ingest| I[Onyx ingestion API]
-    I --> V[Standard Onyx document index]
-    V --> P[Poll indexed search visibility]
-    Q[Question] --> S[Onyx indexed admin search]
-    P --> S
-    B --> E[Retrieved excerpts and citations]
-    S --> F[Filter to demo IDs and visible documents]
-    F --> E
-```
+![Onyx indexed search · Architecture and data flow](docs/architecture.svg)
 
 ## Run against Onyx
 
@@ -73,7 +61,7 @@ The live client calls synchronous ingestion and then polls **search results**, n
 
 Requests use finite timeouts and a two-MiB response limit. All redirects are refused, environment proxies are disabled, and non-loopback connections require HTTPS. Error bodies are not printed because a server could echo credentials. The client does not fetch returned citation links or execute document text. It sends only the supplied synthetic JSON and queries to the explicitly configured Onyx API.
 
-## CODE MAP
+## Code map
 
 | File | Responsibility and connections |
 | --- | --- |
